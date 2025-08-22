@@ -29,4 +29,20 @@ export class ProductosService {
     const nuevo = this.repo.create(payload); // <-- objeto, no array
     return this.repo.save(nuevo);
   }
+  async update(id: number, data: Partial<Producto>) {
+  const producto = await this.repo.findOne({ where: { id } });
+  if (!producto) {
+    throw new Error(`Producto con id ${id} no encontrado`);
+  }
+  Object.assign(producto, data);
+  return this.repo.save(producto);
+}
+
+async remove(id: number) {
+  const producto = await this.repo.findOne({ where: { id } });
+  if (!producto) {
+    throw new Error(`Producto con id ${id} no encontrado`);
+  }
+  return this.repo.remove(producto);
+}
 }
